@@ -42,5 +42,10 @@ public class TipoCategoria {
     public void setNomeTipo(String nomeTipo){
         this.nomeTipo = nomeTipo;
     }
-        
+    
+    @Override
+    public String toString() {
+    return nomeTipo;
+    }
+     
 }

@@ -8,6 +8,8 @@
         <class>persistencia.ListaHistoria</class>
         <class>persistencia.Usuario</class>
         <class>persistencia.TipoCategoria</class>
+        <class>persistencia.ListaInterseccao</class>
+        <class>persistencia.Comentarios</class>
         
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>

@@ -4,6 +4,11 @@
  */
 package telas;
 
+import java.util.List;
+import javax.swing.JOptionPane;
+import persistencia.CategoriaLeitura;
+import persistencia.DAO;
+
 /**
  *
  * @author bela_
@@ -13,9 +18,16 @@ public class CadastroPerfil extends javax.swing.JFrame {
     /**
      * Creates new form CadastroPerfil
      */
-    public CadastroPerfil(String titulo) {
+    
+    private int idUsuario, idHistoria;
+    private String tipoDeUsuario;
+
+    public CadastroPerfil(String titulo, int idUsuario, int idHistoria, String tipoDeUsuario) {
         initComponents();
         historiaSelecionada.setText(titulo);
+        this.idUsuario = idUsuario;
+        this.idHistoria = idHistoria;
+        this.tipoDeUsuario = tipoDeUsuario;
     }
     
    
@@ -54,6 +66,12 @@ public class CadastroPerfil extends javax.swing.JFrame {
         jLabel3.setText("Categoria:");
 
         jLabel4.setText("Comentário:");
+
+        entradaComentario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                entradaComentarioActionPerformed(evt);
+            }
+        });
 
         botaoAdicionar.setBackground(new java.awt.Color(204, 204, 204));
         botaoAdicionar.setText("ADICIONAR");
@@ -169,12 +187,37 @@ public class CadastroPerfil extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void botaoAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAdicionarActionPerformed
-        /* código adc ao banco de dados
-         jpane de 'adc com sucesso'*/
+        int idCategoria = 0;
         
-        Listagem tela = new Listagem();
-        tela.setVisible(true);
-        this.dispose();
+            if (botaoLido.isSelected()) {
+                idCategoria = 1;
+            }
+            else if (botaoLendo.isSelected()) {
+                idCategoria = 2;
+            }
+            else if (botaoQueroLer.isSelected()) {
+                idCategoria = 3;
+            }
+                
+        if (idCategoria == 0) {
+            JOptionPane.showMessageDialog(this, "Selecione uma categoria!");
+        }
+        else {
+            DAO dao1 = new DAO();
+            dao1.adicionarHistoria(idUsuario, idHistoria, idCategoria);
+            
+            String comentario = entradaComentario.getText().trim();
+
+            if (!comentario.isEmpty()) {
+                dao1.adicionarComentario(idUsuario, idHistoria, comentario);
+            }
+            
+            Listagem tela = new Listagem(idUsuario, tipoDeUsuario);
+            tela.setVisible(true);
+            this.dispose();
+        }
+        
+        
     }//GEN-LAST:event_botaoAdicionarActionPerformed
 
     private void botaoLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoLimparActionPerformed
@@ -185,7 +228,7 @@ public class CadastroPerfil extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoLimparActionPerformed
 
     private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
-        Listagem tela = new Listagem();
+        Listagem tela = new Listagem(idUsuario, tipoDeUsuario);
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoListagemActionPerformed
@@ -193,6 +236,10 @@ public class CadastroPerfil extends javax.swing.JFrame {
     private void historiaSelecionadaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_historiaSelecionadaActionPerformed
   
     }//GEN-LAST:event_historiaSelecionadaActionPerformed
+
+    private void entradaComentarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaComentarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_entradaComentarioActionPerformed
 
     /**
      * @param args the command line arguments

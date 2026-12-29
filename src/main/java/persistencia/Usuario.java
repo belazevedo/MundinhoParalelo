@@ -4,15 +4,27 @@
  */
 package persistencia;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 /**
  *
  * @author bela_
  */
 
-
+@Entity
+@Table(name = "usuario")
 public class Usuario {
     
-    private int idUsuario, idade;
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int idUsuario;
+    
+    private int idade;
     private String nomeDeUsuario, senha, tipoDeUsuario, origem, email;
     
     /**
@@ -57,7 +69,7 @@ public class Usuario {
         this.idade = idade;
     }
     
-    public void setUsuario(String nomeDeUsuario){
+    public void setNomeDeUsuario(String nomeDeUsuario){
         this.nomeDeUsuario = nomeDeUsuario;
     }
     

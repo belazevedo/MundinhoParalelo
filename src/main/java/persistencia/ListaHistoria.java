@@ -28,7 +28,7 @@ public class ListaHistoria {
     @ManyToOne
     @JoinColumn(name = "idTipo")
     private TipoCategoria tipo;
-    
+        
     public int getIdHistoria(){
         return idHistoria;
     }  

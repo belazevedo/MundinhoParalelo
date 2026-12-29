@@ -4,6 +4,11 @@
  */
 package telas;
 
+import javax.swing.JOptionPane;
+import persistencia.Criptografia;
+import persistencia.DAO;
+import persistencia.Usuario;
+
 /**
  *
  * @author bela_
@@ -139,7 +144,7 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void entradaLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaLoginActionPerformed
-        // TODO add your handling code here:
+      
     }//GEN-LAST:event_entradaLoginActionPerformed
 
     private void entradaSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaSenhaActionPerformed
@@ -147,9 +152,32 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_entradaSenhaActionPerformed
 
     private void botaoLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoLoginActionPerformed
-        Listagem tela = new Listagem();
-        tela.setVisible(true);
-        this.dispose();
+        Usuario usuario = new Usuario();
+        
+        usuario.setNomeDeUsuario(entradaLogin.getText());
+        usuario.setSenha(Criptografia.getMD5(entradaSenha.getText()));
+        
+        DAO dao = new DAO();
+        Usuario usuarioAutenticado = dao.validarUsuario(usuario);
+        
+        if (usuarioAutenticado != null){
+            
+            if("Admin".equals(usuarioAutenticado.getTipoDeUsuario())){
+                CadastroHistoria tela = new CadastroHistoria(usuarioAutenticado.getId(), usuarioAutenticado.getTipoDeUsuario());
+                tela.setVisible(true);                
+            }
+            else {  
+                PerfilUsuario tela = new PerfilUsuario(usuarioAutenticado.getId(), usuarioAutenticado.getTipoDeUsuario());
+                tela.setVisible(true);
+            }
+  
+            this.dispose();
+        }
+        else {
+            JOptionPane.showMessageDialog(this, "Erro de autenticação. Verifique se os dados estão corretos.");           
+        }
+        
+        
         
         /*Usuarios usuario = new Usuarios();
 

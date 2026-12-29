@@ -4,6 +4,10 @@
  */
 package telas;
 
+import javax.swing.JOptionPane;
+import persistencia.Criptografia;
+import persistencia.DAO;
+
 /**
  *
  * @author bela_
@@ -66,7 +70,7 @@ public class CadastroUsuario extends javax.swing.JFrame {
             }
         });
 
-        jLabel6.setText("Nacionalidade:");
+        jLabel6.setText("Origem (País):");
 
         entradaNacionalidadeUsuario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -208,7 +212,30 @@ public class CadastroUsuario extends javax.swing.JFrame {
     }//GEN-LAST:event_entradaNomeUsuarioActionPerformed
 
     private void botaoCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoCadastrarActionPerformed
-
+        DAO dao = new DAO();
+        
+        String nomeDeUsuario = entradaNomeUsuario.getText();
+        String email = entradaEmail.getText();
+        String senha = Criptografia.getMD5(entradaSenha.getText());
+        String origem = entradaNacionalidadeUsuario.getText();
+        String tipoDeUsuario;
+        int idade = Integer.parseInt(entradaIdade.getText());
+        
+        if(nomeDeUsuario.contains("ADM123")){
+            tipoDeUsuario = "Admin";
+        }
+        else {
+            tipoDeUsuario = "Comum";
+        }
+                
+        dao.novoUsuario(nomeDeUsuario, email, senha, idade, origem, tipoDeUsuario);
+        
+        JOptionPane.showMessageDialog(this, "Perfil cadastrado com sucesso!");
+        
+        Login tela = new Login();
+        tela.setVisible(true);
+        this.dispose();
+        
     }//GEN-LAST:event_botaoCadastrarActionPerformed
 
     private void botaoLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoLimparActionPerformed

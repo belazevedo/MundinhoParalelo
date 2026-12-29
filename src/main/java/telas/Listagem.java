@@ -19,8 +19,14 @@ public class Listagem extends javax.swing.JFrame {
     /**
      * Creates new form Listagem
      */
-    public Listagem() {
+    
+    private int idUsuario;
+    private String tipoDeUsuario;
+    
+    public Listagem(int idUsuario, String tipoDeUsuario) {
         initComponents();
+        this.idUsuario = idUsuario;
+        this.tipoDeUsuario = tipoDeUsuario;
         atualizarTabela();
     }
 
@@ -177,60 +183,39 @@ public class Listagem extends javax.swing.JFrame {
     }//GEN-LAST:event_entradaFiltroActionPerformed
 
     private void botaoAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAdicionarActionPerformed
-        int linha = tabelaListagem.getSelectedRow();
         
-        if (linha >= 0){
-            String titulo = String.valueOf(tabelaListagem.getValueAt(linha,1));
-            CadastroPerfil telaCadastroPerfil = new CadastroPerfil(titulo);
-            telaCadastroPerfil.setVisible(true);
+        if ("Admin".equals(tipoDeUsuario)) {
+            CadastroHistoria tela = new CadastroHistoria(idUsuario, tipoDeUsuario);
+            tela.setVisible(true);
             this.dispose();
         }
         else {
-            JOptionPane.showMessageDialog(rootPane, "Por favor, selecione uma história para adicionar.");
+            int linha = tabelaListagem.getSelectedRow();
+
+            if (linha >= 0) {
+                String titulo = String.valueOf(tabelaListagem.getValueAt(linha, 1));
+                int idHistoria = Integer.parseInt(tabelaListagem.getValueAt(linha, 0).toString());
+
+                CadastroPerfil telaCadastroPerfil = new CadastroPerfil(titulo, idUsuario, idHistoria, tipoDeUsuario);
+                telaCadastroPerfil.setVisible(true);
+
+                this.dispose();
+            }
+            else {
+                JOptionPane.showMessageDialog(rootPane, "Por favor, selecione uma história para adicionar.");
+            }  
         }
-           
     }//GEN-LAST:event_botaoAdicionarActionPerformed
 
     private void botaoVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoVoltarActionPerformed
-        Login telaLogin = new Login();
-        telaLogin.setVisible(true);
+        PerfilUsuario tela = new PerfilUsuario(idUsuario, tipoDeUsuario);
+        tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoVoltarActionPerformed
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Listagem.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Listagem.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Listagem.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Listagem.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new Listagem().setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoAdicionar;

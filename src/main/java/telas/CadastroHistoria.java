@@ -4,6 +4,12 @@
  */
 package telas;
 
+import java.awt.HeadlessException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import persistencia.DAO;
+import persistencia.TipoCategoria;
+
 /**
  *
  * @author bela_
@@ -13,8 +19,22 @@ public class CadastroHistoria extends javax.swing.JFrame {
     /**
      * Creates new form CadastroHistoria
      */
-    public CadastroHistoria() {
+    
+    private int idUsuario;
+    private String tipoDeUsuario;
+    
+    public CadastroHistoria(int idUsuario, String tipoDeUsuario) {
         initComponents();
+        this.idUsuario = idUsuario;
+        this.tipoDeUsuario = tipoDeUsuario;
+        
+        DAO dao = new DAO();
+        List<TipoCategoria> tipos = dao.listarTipos();
+
+        for (TipoCategoria tipo : tipos) {
+            entradaTipo.addItem(tipo.getNomeTipo());
+}
+        
     }
 
     /**
@@ -26,17 +46,24 @@ public class CadastroHistoria extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jComboBox1 = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        entradaProdutor = new javax.swing.JTextField();
+        entradaTitulo = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        entradaNomeEpisodio = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        entradaDuracao = new javax.swing.JTextField();
+        entradaNacionalidade = new javax.swing.JTextField();
         botaoCadastrar = new javax.swing.JButton();
         botaoListagem = new javax.swing.JButton();
         botaoLimpar = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        entradaAutor = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        entradaClassificacao = new javax.swing.JTextField();
+        entradaTipo = new javax.swing.JComboBox();
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -48,15 +75,15 @@ public class CadastroHistoria extends javax.swing.JFrame {
 
         jLabel3.setText("Título da obra:");
 
-        entradaProdutor.addActionListener(new java.awt.event.ActionListener() {
+        entradaTitulo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                entradaProdutorActionPerformed(evt);
+                entradaTituloActionPerformed(evt);
             }
         });
 
         jLabel4.setText("Tipo:");
 
-        jLabel6.setText("Nacionalidade:");
+        jLabel6.setText("Origem (país):");
 
         botaoCadastrar.setBackground(new java.awt.Color(204, 204, 204));
         botaoCadastrar.setText("CADASTRAR");
@@ -81,6 +108,16 @@ public class CadastroHistoria extends javax.swing.JFrame {
             }
         });
 
+        jLabel5.setText("Autor(a):");
+
+        entradaAutor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                entradaAutorActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setText("Classificação Indicativa:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -91,32 +128,42 @@ public class CadastroHistoria extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(72, 72, 72)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel6)
+                        .addComponent(jLabel7)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(entradaDuracao))
-                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(entradaClassificacao))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jLabel3)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4))
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(14, 14, 14)
-                                .addComponent(entradaNomeEpisodio))
                             .addGroup(layout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jLabel1)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addGap(0, 102, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(12, 12, 12)
-                                .addComponent(entradaProdutor))))
-                    .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(entradaAutor)
+                                    .addComponent(entradaTitulo)))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                         .addComponent(botaoCadastrar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+                        .addGap(60, 60, 60)
                         .addComponent(botaoLimpar)
-                        .addGap(54, 54, 54)
-                        .addComponent(botaoListagem)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(botaoListagem))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel4))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(entradaNacionalidade)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(entradaTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE)))))
                 .addGap(49, 49, 49))
         );
         layout.setVerticalGroup(
@@ -129,16 +176,24 @@ public class CadastroHistoria extends javax.swing.JFrame {
                 .addGap(45, 45, 45)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(entradaProdutor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(entradaNomeEpisodio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
-                .addGap(31, 31, 31)
+                    .addComponent(entradaTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
+                    .addComponent(entradaAutor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(entradaDuracao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
+                    .addComponent(entradaNacionalidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(entradaTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(entradaClassificacao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 33, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(botaoCadastrar)
                     .addComponent(botaoListagem, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -149,23 +204,50 @@ public class CadastroHistoria extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void entradaProdutorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaProdutorActionPerformed
+    private void entradaTituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaTituloActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_entradaProdutorActionPerformed
+    }//GEN-LAST:event_entradaTituloActionPerformed
 
     private void botaoCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoCadastrarActionPerformed
+        try {
+            DAO dao = new DAO();
+
+            String nomeObra = entradaTitulo.getText();
+            String nomeTipo = (String) entradaTipo.getSelectedItem();
+            TipoCategoria tipoSelecionado = dao.buscarTipoPorNome(nomeTipo);
+            String autor = entradaAutor.getText();
+            String nacionalidade = entradaNacionalidade.getText();
+            String classificacaoIndicativa = entradaClassificacao.getText();
+
+            dao.cadastrarHistoria(nomeObra, tipoSelecionado, autor, nacionalidade, classificacaoIndicativa);
+            
+            JOptionPane.showMessageDialog(this, "História cadastrada com sucesso");
+            Listagem tela = new Listagem(idUsuario, tipoDeUsuario);
+            tela.setVisible(true);
+            this.dispose();
+               
+        } catch(HeadlessException e){
+            JOptionPane.showMessageDialog(this, "Erro:" + e.getMessage());
+        }
         
     }//GEN-LAST:event_botaoCadastrarActionPerformed
 
     private void botaoListagemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoListagemActionPerformed
-        Listagem tela = new Listagem();
+        Listagem tela = new Listagem(idUsuario, tipoDeUsuario);
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoListagemActionPerformed
 
     private void botaoLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoLimparActionPerformed
-        // TODO add your handling code here:
+        entradaTitulo.setText("");
+        entradaAutor.setText("");
+        entradaNacionalidade.setText("");
+        entradaClassificacao.setText("");
     }//GEN-LAST:event_botaoLimparActionPerformed
+
+    private void entradaAutorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entradaAutorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_entradaAutorActionPerformed
 
     /**
      * @param args the command line arguments
@@ -194,25 +276,25 @@ public class CadastroHistoria extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new CadastroHistoria().setVisible(true);
-            }
-        });
+       
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoCadastrar;
     private javax.swing.JButton botaoLimpar;
     private javax.swing.JButton botaoListagem;
-    private javax.swing.JTextField entradaDuracao;
-    private javax.swing.JTextField entradaNomeEpisodio;
-    private javax.swing.JTextField entradaProdutor;
+    private javax.swing.JTextField entradaAutor;
+    private javax.swing.JTextField entradaClassificacao;
+    private javax.swing.JTextField entradaNacionalidade;
+    private javax.swing.JComboBox entradaTipo;
+    private javax.swing.JTextField entradaTitulo;
+    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     // End of variables declaration//GEN-END:variables
 }
